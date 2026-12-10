@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="format-detection" content="telephone=no">
-<title>TG Profile Color Lab</title>
+<title>TG Background & Color Lab</title>
 <style>
   :root {
-    --c1: #7DD3FC;
-    --c2: #818CF8;
-    --c3: #F472B6;
-    --angle: 110deg;
-    --glow: 2px;
+    --c1: #0E3A5E;
+    --c2: #2E2469;
+    --c3: #6B1D47;
+    --angle: 135deg;
+    --dim: 0.25;
+    --blur: 0px;
     --tg-default: #3390EC;
   }
 
@@ -28,10 +29,29 @@
     padding-bottom: 96px;
   }
 
+  /* Фиксированный слой фона (работает ровно на iOS Safari) */
+  .bg-layer {
+    position: fixed;
+    inset: -20px;
+    z-index: -2;
+    background: linear-gradient(var(--angle), var(--c1) 0%, var(--c2) 50%, var(--c3) 100%);
+    background-size: cover;
+    background-position: center;
+    filter: blur(var(--blur));
+    transition: filter 0.15s ease;
+  }
+  .bg-dim {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, var(--dim));
+    pointer-events: none;
+  }
+
   .phone {
     width: 100%;
     max-width: 420px;
-    padding: 14px 16px 28px;
+    padding: 14px 16px 24px;
     position: relative;
   }
 
@@ -44,8 +64,10 @@
   }
 
   .circle-btn, .pill-btn {
-    background: #1C1C1E;
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(28, 28, 30, 0.58);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.12);
     color: #fff;
     height: 40px;
     border-radius: 20px;
@@ -71,14 +93,11 @@
     height: 104px;
     border-radius: 50%;
     background: linear-gradient(180deg, #FF7B54 0%, #FF4E78 100%);
-    background-size: cover;
-    background-position: center 20%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 14px;
-    cursor: pointer;
-    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
   }
   .avatar-dot {
     width: 7px;
@@ -92,7 +111,7 @@
     align-items: center;
     gap: 6px;
     font-size: 15px;
-    color: #8E8E93;
+    color: rgba(255,255,255,0.72);
   }
   .badge-1 {
     width: 18px;
@@ -118,15 +137,17 @@
     white-space: nowrap;
     overflow: hidden;
   }
-  .music-artist { color: #8E8E93; overflow: hidden; text-overflow: ellipsis; }
+  .music-artist { color: rgba(255,255,255,0.65); overflow: hidden; text-overflow: ellipsis; }
 
-  /* Карточка с данными */
+  /* Стеклянная карточка */
   .card {
-    background: #161618;
+    background: rgba(20, 20, 24, 0.62);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
     border-radius: 22px;
     overflow: hidden;
     margin-bottom: 20px;
-    border: 1px solid rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
   }
   .card-row {
     padding: 14px 18px;
@@ -135,47 +156,35 @@
     justify-content: space-between;
   }
   .card-row + .card-row {
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255,255,255,0.1);
   }
-  .field-label { font-size: 14px; color: #fff; margin-bottom: 4px; }
+  .field-label { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 4px; }
   .field-val { font-size: 18px; font-weight: 400; letter-spacing: 0.2px; outline: none; }
 
-  /* Градиентный текст */
+  /* Акцентный текст */
   .accent-text {
     display: inline-block;
+    color: #8AB4F8;
+  }
+  body.grad-text .accent-text {
     background: linear-gradient(var(--angle), var(--c1) 0%, var(--c2) 50%, var(--c3) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    filter: drop-shadow(0 0 var(--glow) var(--c2));
-    transition: filter 0.15s ease;
-  }
-
-  /* Режим сравнения с дефолтным TG */
-  body.default-mode .accent-text {
-    background: none;
-    -webkit-text-fill-color: var(--tg-default);
-    color: var(--tg-default);
-    filter: none;
-  }
-  body.default-mode .cta-btn {
-    background: var(--tg-default) !important;
-    box-shadow: none !important;
-  }
-  body.default-mode .badge-1 {
-    background: var(--tg-default) !important;
   }
 
   /* Вкладки и нижний блок */
   .tabs-wrap { display: flex; justify-content: center; }
   .tabs {
-    background: #1C1C1E;
+    background: rgba(24, 24, 28, 0.62);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
     border-radius: 24px;
     padding: 4px;
     display: inline-flex;
     margin: 0 auto 14px;
-    border: 1px solid rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
   }
   .tab {
     padding: 9px 18px;
@@ -184,13 +193,13 @@
     font-weight: 600;
     color: #fff;
   }
-  .tab.active { background: #2C2C2E; }
+  .tab.active { background: rgba(255,255,255,0.16); }
 
   .sub-pills {
     display: flex;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 34px;
+    margin-bottom: 32px;
   }
   .sub-pill {
     padding: 9px 16px;
@@ -198,41 +207,46 @@
     font-size: 15px;
     font-weight: 500;
   }
-  .sub-pill.active { background: #1C1C1E; }
+  .sub-pill.active {
+    background: rgba(24, 24, 28, 0.62);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
 
   .empty {
     text-align: center;
     margin-bottom: 24px;
   }
   .empty-title { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
-  .empty-sub { font-size: 15px; color: #8E8E93; line-height: 1.35; }
+  .empty-sub { font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.35; }
 
   .cta-btn {
     width: 100%;
     height: 52px;
     border-radius: 26px;
-    border: none;
+    border: 1px solid rgba(255,255,255,0.15);
     color: #fff;
     font-size: 17px;
     font-weight: 600;
-    background: var(--tg-default);
+    background: rgba(255,255,255,0.16);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
     cursor: pointer;
-    transition: background 0.15s ease;
   }
   body.grad-btn .cta-btn {
+    border: none;
     background: linear-gradient(var(--angle), var(--c1) 0%, var(--c2) 50%, var(--c3) 100%);
-    box-shadow: 0 4px 20px rgba(129, 140, 248, 0.28);
-  }
-  body.grad-icons .badge-1 {
-    background: linear-gradient(var(--angle), var(--c1), var(--c3));
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   }
 
-  /* Панель настройки цвета */
+  /* Панель настройки */
   .panel {
-    width: 100%;
-    max-width: 420px;
-    background: #121214;
-    border: 1px solid #262629;
+    width: calc(100% - 24px);
+    max-width: 400px;
+    background: rgba(16, 16, 20, 0.88);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.12);
     border-radius: 20px;
     padding: 16px;
     margin-top: 8px;
@@ -245,17 +259,40 @@
     align-items: center;
     margin-bottom: 12px;
   }
-  .panel-title { font-size: 14px; font-weight: 700; color: #E5E5EA; }
+  .panel-title { font-size: 14px; font-weight: 700; color: #fff; }
+
+  .mode-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    background: #242429;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mode-btn.active {
+    background: #3B82F6;
+    border-color: rgba(255,255,255,0.25);
+  }
+
   .group-label {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #71717A;
+    color: #9CA3AF;
     margin: 10px 0 6px;
   }
 
   .mini-btn {
-    background: #242428;
+    background: #242429;
     color: #fff;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -273,7 +310,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .pickers {
@@ -283,7 +320,7 @@
     margin: 14px 0;
   }
   .picker-box {
-    background: #1C1C1F;
+    background: #1C1C21;
     border-radius: 12px;
     padding: 8px;
     display: flex;
@@ -299,7 +336,7 @@
     background: none;
     cursor: pointer;
   }
-  .hex-code { font-size: 12px; font-family: monospace; color: #AEAEB2; }
+  .hex-code { font-size: 12px; font-family: monospace; color: #D1D5DB; }
 
   .slider-row {
     display: flex;
@@ -308,8 +345,10 @@
     gap: 10px;
     margin-bottom: 10px;
     font-size: 13px;
-    color: #AEAEB2;
+    color: #D1D5DB;
   }
+  .slider-row span:first-child { min-width: 82px; }
+  .slider-row span:last-child { min-width: 38px; text-align: right; font-family: monospace; }
   .slider-row input[type="range"] { flex: 1; accent-color: #6366F1; }
 
   .toggles {
@@ -318,7 +357,7 @@
     gap: 14px;
     margin: 12px 0;
     font-size: 13px;
-    color: #D1D1D6;
+    color: #E5E7EB;
   }
   .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 
@@ -327,8 +366,8 @@
     margin-top: 8px;
     padding: 10px;
     border-radius: 12px;
-    border: 1px solid #2C2C30;
-    background: #1A1A1E;
+    border: 1px solid #32323A;
+    background: #1A1A20;
     color: #8AB4F8;
     font-family: monospace;
     font-size: 12px;
@@ -340,8 +379,10 @@
     position: fixed;
     right: 16px;
     bottom: 24px;
-    background: #1C1C1E;
-    border: 1px solid #3A3A3C;
+    background: rgba(24, 24, 28, 0.85);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.2);
     color: #fff;
     padding: 10px 14px;
     border-radius: 20px;
@@ -353,14 +394,18 @@
   .fab-show.visible { display: block; }
 </style>
 </head>
-<body class="grad-icons grad-btn">
+<body class="grad-btn">
+
+<div class="bg-layer" id="bgLayer"></div>
+<div class="bg-dim" id="bgDim"></div>
+<input type="file" id="bgFileInput" accept="image/*" style="display:none;">
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <linearGradient id="svgGrad" x1="0%" y1="0%" x2="100%" y2="0%" gradientTransform="rotate(20 0.5 0.5)">
-      <stop id="s1" offset="0%" stop-color="#7DD3FC"/>
-      <stop id="s2" offset="50%" stop-color="#818CF8"/>
-      <stop id="s3" offset="100%" stop-color="#F472B6"/>
+    <linearGradient id="svgGrad" x1="0%" y1="0%" x2="100%" y2="0%" gradientTransform="rotate(45 0.5 0.5)">
+      <stop id="s1" offset="0%" stop-color="#0E3A5E"/>
+      <stop id="s2" offset="50%" stop-color="#2E2469"/>
+      <stop id="s3" offset="100%" stop-color="#6B1D47"/>
     </linearGradient>
   </defs>
 </svg>
@@ -375,10 +420,7 @@
   </div>
 
   <div class="hero">
-    <label class="avatar" id="avatarBox" title="Нажми, чтобы выбрать аватарку">
-      <div class="avatar-dot" id="avatarDot"></div>
-      <input type="file" id="avatarInput" accept="image/*" style="display:none;">
-    </label>
+    <div class="avatar"><div class="avatar-dot"></div></div>
     <div class="name" contenteditable="true">.</div>
     <div class="status">
       <span class="badge-1">1</span>
@@ -388,7 +430,7 @@
 
   <div class="music-row">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-      <path id="musicIcon" d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" stroke="url(#svgGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="musicIcon" d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" stroke="#8AB4F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <span class="accent-text" contenteditable="true">Marlon Hoffstadt Remix)</span>
     <span class="music-artist">Petite Meller Marlon Hof ›</span>
@@ -407,7 +449,7 @@
         <div class="field-val accent-text" contenteditable="true">@vanilahonami</div>
       </div>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path id="qrIcon" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 2h2v2h-2v-2zm3 3h2v2h-2v-2zm0-5h4v2h-4v-2zm-3 5h2v2h-2v-2z" stroke="url(#svgGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path id="qrIcon" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 2h2v2h-2v-2zm3 3h2v2h-2v-2zm0-5h4v2h-4v-2zm-3 5h2v2h-2v-2z" stroke="#8AB4F8" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
     </div>
   </div>
@@ -432,139 +474,167 @@
   <button class="cta-btn">Добавить публикацию</button>
 </div>
 
-<!-- Панель настройки -->
+<!-- Панель настройки фона и цветов -->
 <div class="panel" id="panel">
   <div class="panel-head">
-    <span class="panel-title">Настройка колора</span>
-    <div style="display:flex; gap:6px;">
-      <button class="mini-btn" id="compareBtn">Дефолт TG</button>
-      <button class="mini-btn" id="hideBtn">Скрыть</button>
-    </div>
+    <span class="panel-title">Настройка фона</span>
+    <button class="mini-btn" id="hideBtn">Скрыть</button>
   </div>
 
-  <div class="group-label">Под арт — дуэты</div>
-  <div class="presets">
-    <button class="mini-btn active" onclick="setPreset('#7DD3FC','#818CF8','#F472B6',110,2,this)">Duo Sky & Sakura</button>
-    <button class="mini-btn" onclick="setPreset('#38BDF8','#A855F7','#FB7185',100,4,this)">Neon Split</button>
-    <button class="mini-btn" onclick="setPreset('#4FA6F7','#6366F1','#E11D48',115,3,this)">Uniform Contrast</button>
-    <button class="mini-btn" onclick="setPreset('#A5F3FC','#C4B5FD','#F9A8D4',120,0,this)">Pastel Daylight</button>
-    <button class="mini-btn" onclick="setPreset('#F472B6','#7C5CFF','#38BDF8',105,3,this)">Reverse Berry</button>
+  <div class="mode-row">
+    <button class="mode-btn active" id="modeGrad">Градиент</button>
+    <button class="mode-btn" id="modeImg">🖼 Арт на фон</button>
+    <button class="mode-btn" id="modeBlack">Чёрный</button>
   </div>
 
-  <div class="group-label">Под арт — соло</div>
+  <div class="group-label">Тёмные фоны под арт</div>
   <div class="presets">
-    <button class="mini-btn" onclick="setPreset('#BAE6FD','#60A5FA','#8B5CF6',115,2,this)">Ice & Amethyst</button>
-    <button class="mini-btn" onclick="setPreset('#56CCF2','#3B82F6','#4338CA',100,3,this)">Deep Sky Ribbon</button>
-    <button class="mini-btn" onclick="setPreset('#E0F2FE','#38BDF8','#6366F1',125,0,this)">Crystal Cyan</button>
-    <button class="mini-btn" onclick="setPreset('#FBCFE8','#F472B6','#7C3AED',110,2,this)">Sakura Eyes</button>
-    <button class="mini-btn" onclick="setPreset('#FB7185','#E11D48','#7E22CE',115,4,this)">Blazer Velvet</button>
-    <button class="mini-btn" onclick="setPreset('#F472B6','#E11D48','#F59E0B',105,2,this)">Gold Trim</button>
+    <button class="mini-btn active" onclick="setPreset('#0E3A5E','#2E2469','#6B1D47',135,25,this)">Deep Duo</button>
+    <button class="mini-btn" onclick="setPreset('#0A2A52','#1E3A8A','#3B1D7A',145,20,this)">Night Sky</button>
+    <button class="mini-btn" onclick="setPreset('#1E1B4B','#581C87','#881337',130,20,this)">Crimson Velvet</button>
+    <button class="mini-btn" onclick="setPreset('#082F49','#1D4ED8','#312E81',125,25,this)">Midnight Ice</button>
+    <button class="mini-btn" onclick="setPreset('#172554','#3730A3','#701A75',140,20,this)">Amethyst Dark</button>
   </div>
 
-  <div class="group-label">Google / Холодные</div>
+  <div class="group-label">Яркие фоны (под арт / ТГ)</div>
   <div class="presets">
-    <button class="mini-btn" onclick="setPreset('#56CCF2','#4285F4','#7C5CFF',115,3,this)">Gemini Mix</button>
-    <button class="mini-btn" onclick="setPreset('#56A8FF','#4285F4','#6366F1',115,0,this)">Google Mix</button>
-    <button class="mini-btn" onclick="setPreset('#38BDF8','#3B82F6','#6366F1',95,4,this)">Sapphire Glow</button>
-    <button class="mini-btn" onclick="setPreset('#5EEAD4','#38BDF8','#6366F1',100,3,this)">Glacier Mint</button>
+    <button class="mini-btn" onclick="setPreset('#7DD3FC','#818CF8','#F472B6',135,35,this)">Sky & Sakura</button>
+    <button class="mini-btn" onclick="setPreset('#38BDF8','#A855F7','#FB7185',125,35,this)">Neon Split</button>
+    <button class="mini-btn" onclick="setPreset('#4FA6F7','#6366F1','#E11D48',135,30,this)">Uniform Mix</button>
+    <button class="mini-btn" onclick="setPreset('#BAE6FD','#60A5FA','#8B5CF6',135,35,this)">Ice Amethyst</button>
+    <button class="mini-btn" onclick="setPreset('#56CCF2','#4285F4','#7C5CFF',125,30,this)">Google Mix</button>
   </div>
 
   <div class="pickers">
     <div class="picker-box">
-      <input type="color" id="c1" value="#7DD3FC">
-      <span class="hex-code" id="h1">#7DD3FC</span>
+      <input type="color" id="c1" value="#0E3A5E">
+      <span class="hex-code" id="h1">#0E3A5E</span>
     </div>
     <div class="picker-box">
-      <input type="color" id="c2" value="#818CF8">
-      <span class="hex-code" id="h2">#818CF8</span>
+      <input type="color" id="c2" value="#2E2469">
+      <span class="hex-code" id="h2">#2E2469</span>
     </div>
     <div class="picker-box">
-      <input type="color" id="c3" value="#F472B6">
-      <span class="hex-code" id="h3">#F472B6</span>
+      <input type="color" id="c3" value="#6B1D47">
+      <span class="hex-code" id="h3">#6B1D47</span>
     </div>
   </div>
 
   <div class="slider-row">
     <span>Угол</span>
-    <input type="range" id="angle" min="0" max="360" value="110">
-    <span id="angleVal">110°</span>
+    <input type="range" id="angle" min="0" max="360" value="135">
+    <span id="angleVal">135°</span>
   </div>
 
   <div class="slider-row">
-    <span>Свечение</span>
-    <input type="range" id="glow" min="0" max="14" value="2">
-    <span id="glowVal">2px</span>
+    <span>Затемнение</span>
+    <input type="range" id="dim" min="0" max="85" value="25">
+    <span id="dimVal">25%</span>
+  </div>
+
+  <div class="slider-row">
+    <span>Размытие</span>
+    <input type="range" id="blur" min="0" max="24" value="0">
+    <span id="blurVal">0px</span>
   </div>
 
   <div class="toggles">
-    <label><input type="checkbox" id="tIcons" checked> Иконки</label>
-    <label><input type="checkbox" id="tBtn" checked> Кнопка</label>
+    <label><input type="checkbox" id="tText"> Градиент на текст</label>
+    <label><input type="checkbox" id="tBtn" checked> Градиент на кнопку</label>
   </div>
 
-  <button class="copy-out" id="copyBtn">Скопировать HEX-коды градиента</button>
+  <button class="copy-out" id="copyBtn">Скопировать HEX-коды фона</button>
 </div>
 
-<button class="fab-show" id="showBtn">🎨 Колор</button>
+<button class="fab-show" id="showBtn">🎨 Фон</button>
 
 <script>
   const root = document.documentElement;
+  const bgLayer = document.getElementById('bgLayer');
+  const bgFileInput = document.getElementById('bgFileInput');
   const c1 = document.getElementById('c1');
   const c2 = document.getElementById('c2');
   const c3 = document.getElementById('c3');
   const angle = document.getElementById('angle');
-  const glow = document.getElementById('glow');
-  const tIcons = document.getElementById('tIcons');
+  const dim = document.getElementById('dim');
+  const blur = document.getElementById('blur');
+  const tText = document.getElementById('tText');
   const tBtn = document.getElementById('tBtn');
-  const compareBtn = document.getElementById('compareBtn');
   const copyBtn = document.getElementById('copyBtn');
+
+  let bgMode = 'gradient';
+  let bgImageUrl = '';
+
+  function setMode(mode) {
+    bgMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    if (mode === 'gradient') document.getElementById('modeGrad').classList.add('active');
+    if (mode === 'image') document.getElementById('modeImg').classList.add('active');
+    if (mode === 'black') document.getElementById('modeBlack').classList.add('active');
+    update();
+  }
 
   function update() {
     root.style.setProperty('--c1', c1.value);
     root.style.setProperty('--c2', c2.value);
     root.style.setProperty('--c3', c3.value);
     root.style.setProperty('--angle', angle.value + 'deg');
-    root.style.setProperty('--glow', glow.value + 'px');
+    root.style.setProperty('--dim', (dim.value / 100).toFixed(2));
+    root.style.setProperty('--blur', blur.value + 'px');
 
     document.getElementById('h1').textContent = c1.value.toUpperCase();
     document.getElementById('h2').textContent = c2.value.toUpperCase();
     document.getElementById('h3').textContent = c3.value.toUpperCase();
     document.getElementById('angleVal').textContent = angle.value + '°';
-    document.getElementById('glowVal').textContent = glow.value + 'px';
+    document.getElementById('dimVal').textContent = dim.value + '%';
+    document.getElementById('blurVal').textContent = blur.value + 'px';
+
+    if (bgMode === 'gradient') {
+      bgLayer.style.background = `linear-gradient(${angle.value}deg, ${c1.value} 0%, ${c2.value} 50%, ${c3.value} 100%)`;
+    } else if (bgMode === 'image' && bgImageUrl) {
+      bgLayer.style.background = `url(${bgImageUrl}) center / cover no-repeat`;
+    } else {
+      bgLayer.style.background = '#000';
+    }
 
     document.getElementById('s1').setAttribute('stop-color', c1.value);
     document.getElementById('s2').setAttribute('stop-color', c2.value);
     document.getElementById('s3').setAttribute('stop-color', c3.value);
     document.getElementById('svgGrad').setAttribute('gradientTransform', `rotate(${angle.value - 90} 0.5 0.5)`);
 
-    const isDefault = document.body.classList.contains('default-mode');
-    const iconStroke = (!isDefault && tIcons.checked) ? 'url(#svgGrad)' : '#3390EC';
+    const iconStroke = tText.checked ? 'url(#svgGrad)' : '#8AB4F8';
     document.getElementById('musicIcon').setAttribute('stroke', iconStroke);
     document.getElementById('qrIcon').setAttribute('stroke', iconStroke);
 
-    document.body.classList.toggle('grad-icons', tIcons.checked);
+    document.body.classList.toggle('grad-text', tText.checked);
     document.body.classList.toggle('grad-btn', tBtn.checked);
   }
 
-  function setPreset(a, b, c, deg, g, btn) {
-    document.body.classList.remove('default-mode');
-    compareBtn.classList.remove('active');
+  function setPreset(a, b, c, deg, d, btn) {
     document.querySelectorAll('.presets .mini-btn').forEach(el => el.classList.remove('active'));
     if (btn) btn.classList.add('active');
     c1.value = a;
     c2.value = b;
     c3.value = c;
     angle.value = deg;
-    glow.value = g;
-    update();
+    dim.value = d;
+    if (bgMode === 'black') setMode('gradient');
+    else update();
   }
 
-  [c1, c2, c3, angle, glow, tIcons, tBtn].forEach(el => el.addEventListener('input', update));
+  document.getElementById('modeGrad').addEventListener('click', () => setMode('gradient'));
+  document.getElementById('modeBlack').addEventListener('click', () => setMode('black'));
+  document.getElementById('modeImg').addEventListener('click', () => bgFileInput.click());
 
-  compareBtn.addEventListener('click', () => {
-    document.body.classList.toggle('default-mode');
-    compareBtn.classList.toggle('active');
-    update();
+  bgFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    bgImageUrl = URL.createObjectURL(file);
+    dim.value = 40;
+    setMode('image');
   });
+
+  [c1, c2, c3, angle, dim, blur, tText, tBtn].forEach(el => el.addEventListener('input', update));
 
   document.getElementById('hideBtn').addEventListener('click', () => {
     document.getElementById('panel').classList.add('hidden');
@@ -576,18 +646,10 @@
   });
 
   copyBtn.addEventListener('click', () => {
-    const out = `${c1.value.toUpperCase()}, ${c2.value.toUpperCase()}, ${c3.value.toUpperCase()} (${angle.value}deg, glow ${glow.value}px)`;
+    const out = `${c1.value.toUpperCase()}, ${c2.value.toUpperCase()}, ${c3.value.toUpperCase()} (${angle.value}deg)`;
     navigator.clipboard?.writeText(out);
     copyBtn.textContent = 'Скопировано: ' + out;
-    setTimeout(() => copyBtn.textContent = 'Скопировать HEX-коды градиента', 2000);
-  });
-
-  document.getElementById('avatarInput').addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    document.getElementById('avatarBox').style.backgroundImage = `url(${url})`;
-    document.getElementById('avatarDot').style.display = 'none';
+    setTimeout(() => copyBtn.textContent = 'Скопировать HEX-коды фона', 2000);
   });
 
   update();
