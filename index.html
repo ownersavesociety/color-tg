@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
 <title>TG Profile Color Lab</title>
 <style>
   :root {
-    --c1: #56A8FF;
-    --c2: #4285F4;
-    --c3: #6366F1;
-    --angle: 115deg;
-    --glow: 0px;
+    --c1: #7DD3FC;
+    --c2: #818CF8;
+    --c3: #F472B6;
+    --angle: 110deg;
+    --glow: 2px;
     --tg-default: #3390EC;
   }
 
@@ -24,7 +25,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-bottom: 24px;
+    padding-bottom: 96px;
   }
 
   .phone {
@@ -70,10 +71,14 @@
     height: 104px;
     border-radius: 50%;
     background: linear-gradient(180deg, #FF7B54 0%, #FF4E78 100%);
+    background-size: cover;
+    background-position: center 20%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 14px;
+    cursor: pointer;
+    overflow: hidden;
   }
   .avatar-dot {
     width: 7px;
@@ -81,7 +86,7 @@
     background: #fff;
     border-radius: 50%;
   }
-  .name { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 6px; }
+  .name { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 6px; outline: none; }
   .status {
     display: flex;
     align-items: center;
@@ -133,7 +138,7 @@
     border-top: 1px solid rgba(255,255,255,0.08);
   }
   .field-label { font-size: 14px; color: #fff; margin-bottom: 4px; }
-  .field-val { font-size: 18px; font-weight: 400; letter-spacing: 0.2px; }
+  .field-val { font-size: 18px; font-weight: 400; letter-spacing: 0.2px; outline: none; }
 
   /* Градиентный текст */
   .accent-text {
@@ -163,6 +168,7 @@
   }
 
   /* Вкладки и нижний блок */
+  .tabs-wrap { display: flex; justify-content: center; }
   .tabs {
     background: #1C1C1E;
     border-radius: 24px;
@@ -171,7 +177,6 @@
     margin: 0 auto 14px;
     border: 1px solid rgba(255,255,255,0.07);
   }
-  .tabs-wrap { display: flex; justify-content: center; }
   .tab {
     padding: 9px 18px;
     border-radius: 20px;
@@ -216,7 +221,7 @@
   }
   body.grad-btn .cta-btn {
     background: linear-gradient(var(--angle), var(--c1) 0%, var(--c2) 50%, var(--c3) 100%);
-    box-shadow: 0 4px 20px rgba(66, 133, 244, 0.3);
+    box-shadow: 0 4px 20px rgba(129, 140, 248, 0.28);
   }
   body.grad-icons .badge-1 {
     background: linear-gradient(var(--angle), var(--c1), var(--c3));
@@ -241,30 +246,41 @@
     margin-bottom: 12px;
   }
   .panel-title { font-size: 14px; font-weight: 700; color: #E5E5EA; }
+  .group-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #71717A;
+    margin: 10px 0 6px;
+  }
+
   .mini-btn {
     background: #242428;
     color: #fff;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 10px;
     padding: 6px 10px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }
-  .mini-btn.active { background: #4285F4; }
+  .mini-btn.active {
+    background: #3B82F6;
+    border-color: rgba(255,255,255,0.2);
+  }
 
   .presets {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 8px;
   }
 
   .pickers {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 14px;
+    margin: 14px 0;
   }
   .picker-box {
     background: #1C1C1F;
@@ -294,12 +310,12 @@
     font-size: 13px;
     color: #AEAEB2;
   }
-  .slider-row input[type="range"] { flex: 1; accent-color: #4285F4; }
+  .slider-row input[type="range"] { flex: 1; accent-color: #6366F1; }
 
   .toggles {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
     margin: 12px 0;
     font-size: 13px;
     color: #D1D1D6;
@@ -323,7 +339,7 @@
   .fab-show {
     position: fixed;
     right: 16px;
-    bottom: 16px;
+    bottom: 24px;
     background: #1C1C1E;
     border: 1px solid #3A3A3C;
     color: #fff;
@@ -339,13 +355,12 @@
 </head>
 <body class="grad-icons grad-btn">
 
-<!-- Общий SVG-градиент для иконок -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <linearGradient id="svgGrad" x1="0%" y1="0%" x2="100%" y2="0%" gradientTransform="rotate(25 0.5 0.5)">
-      <stop id="s1" offset="0%" stop-color="#56A8FF"/>
-      <stop id="s2" offset="50%" stop-color="#4285F4"/>
-      <stop id="s3" offset="100%" stop-color="#6366F1"/>
+    <linearGradient id="svgGrad" x1="0%" y1="0%" x2="100%" y2="0%" gradientTransform="rotate(20 0.5 0.5)">
+      <stop id="s1" offset="0%" stop-color="#7DD3FC"/>
+      <stop id="s2" offset="50%" stop-color="#818CF8"/>
+      <stop id="s3" offset="100%" stop-color="#F472B6"/>
     </linearGradient>
   </defs>
 </svg>
@@ -360,7 +375,10 @@
   </div>
 
   <div class="hero">
-    <div class="avatar"><div class="avatar-dot"></div></div>
+    <label class="avatar" id="avatarBox" title="Нажми, чтобы выбрать аватарку">
+      <div class="avatar-dot" id="avatarDot"></div>
+      <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+    </label>
     <div class="name" contenteditable="true">.</div>
     <div class="status">
       <span class="badge-1">1</span>
@@ -372,7 +390,7 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
       <path id="musicIcon" d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" stroke="url(#svgGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span class="accent-text">Marlon Hoffstadt Remix)</span>
+    <span class="accent-text" contenteditable="true">Marlon Hoffstadt Remix)</span>
     <span class="music-artist">Petite Meller Marlon Hof ›</span>
   </div>
 
@@ -380,7 +398,7 @@
     <div class="card-row">
       <div>
         <div class="field-label">мобильный</div>
-        <div class="field-val accent-text" contenteditable="true">+7 747 343 44 69</div>
+        <div class="field-val accent-text" contenteditable="true">+7 700 000 00 00</div>
       </div>
     </div>
     <div class="card-row">
@@ -414,7 +432,7 @@
   <button class="cta-btn">Добавить публикацию</button>
 </div>
 
-<!-- Панель крутилок -->
+<!-- Панель настройки -->
 <div class="panel" id="panel">
   <div class="panel-head">
     <span class="panel-title">Настройка колора</span>
@@ -424,39 +442,58 @@
     </div>
   </div>
 
+  <div class="group-label">Под арт — дуэты</div>
   <div class="presets">
-    <button class="mini-btn" onclick="setPreset('#56A8FF','#4285F4','#6366F1',115)">Google Mix</button>
-    <button class="mini-btn" onclick="setPreset('#4FA6F7','#3B82F6','#4F46E5',90)">Синий + Индиго</button>
-    <button class="mini-btn" onclick="setPreset('#38BDF8','#4285F4','#818CF8',135)">Яркий перелив</button>
-    <button class="mini-btn" onclick="setPreset('#8AB4F8','#5B9DF9','#6B7CF6',100)">Пастель Google</button>
-    <button class="mini-btn" onclick="setPreset('#22D3EE','#3B82F6','#6366F1',90)">Бирюза → Синий</button>
+    <button class="mini-btn active" onclick="setPreset('#7DD3FC','#818CF8','#F472B6',110,2,this)">Duo Sky & Sakura</button>
+    <button class="mini-btn" onclick="setPreset('#38BDF8','#A855F7','#FB7185',100,4,this)">Neon Split</button>
+    <button class="mini-btn" onclick="setPreset('#4FA6F7','#6366F1','#E11D48',115,3,this)">Uniform Contrast</button>
+    <button class="mini-btn" onclick="setPreset('#A5F3FC','#C4B5FD','#F9A8D4',120,0,this)">Pastel Daylight</button>
+    <button class="mini-btn" onclick="setPreset('#F472B6','#7C5CFF','#38BDF8',105,3,this)">Reverse Berry</button>
+  </div>
+
+  <div class="group-label">Под арт — соло</div>
+  <div class="presets">
+    <button class="mini-btn" onclick="setPreset('#BAE6FD','#60A5FA','#8B5CF6',115,2,this)">Ice & Amethyst</button>
+    <button class="mini-btn" onclick="setPreset('#56CCF2','#3B82F6','#4338CA',100,3,this)">Deep Sky Ribbon</button>
+    <button class="mini-btn" onclick="setPreset('#E0F2FE','#38BDF8','#6366F1',125,0,this)">Crystal Cyan</button>
+    <button class="mini-btn" onclick="setPreset('#FBCFE8','#F472B6','#7C3AED',110,2,this)">Sakura Eyes</button>
+    <button class="mini-btn" onclick="setPreset('#FB7185','#E11D48','#7E22CE',115,4,this)">Blazer Velvet</button>
+    <button class="mini-btn" onclick="setPreset('#F472B6','#E11D48','#F59E0B',105,2,this)">Gold Trim</button>
+  </div>
+
+  <div class="group-label">Google / Холодные</div>
+  <div class="presets">
+    <button class="mini-btn" onclick="setPreset('#56CCF2','#4285F4','#7C5CFF',115,3,this)">Gemini Mix</button>
+    <button class="mini-btn" onclick="setPreset('#56A8FF','#4285F4','#6366F1',115,0,this)">Google Mix</button>
+    <button class="mini-btn" onclick="setPreset('#38BDF8','#3B82F6','#6366F1',95,4,this)">Sapphire Glow</button>
+    <button class="mini-btn" onclick="setPreset('#5EEAD4','#38BDF8','#6366F1',100,3,this)">Glacier Mint</button>
   </div>
 
   <div class="pickers">
     <div class="picker-box">
-      <input type="color" id="c1" value="#56A8FF">
-      <span class="hex-code" id="h1">#56A8FF</span>
+      <input type="color" id="c1" value="#7DD3FC">
+      <span class="hex-code" id="h1">#7DD3FC</span>
     </div>
     <div class="picker-box">
-      <input type="color" id="c2" value="#4285F4">
-      <span class="hex-code" id="h2">#4285F4</span>
+      <input type="color" id="c2" value="#818CF8">
+      <span class="hex-code" id="h2">#818CF8</span>
     </div>
     <div class="picker-box">
-      <input type="color" id="c3" value="#6366F1">
-      <span class="hex-code" id="h3">#6366F1</span>
+      <input type="color" id="c3" value="#F472B6">
+      <span class="hex-code" id="h3">#F472B6</span>
     </div>
   </div>
 
   <div class="slider-row">
     <span>Угол</span>
-    <input type="range" id="angle" min="0" max="360" value="115">
-    <span id="angleVal">115°</span>
+    <input type="range" id="angle" min="0" max="360" value="110">
+    <span id="angleVal">110°</span>
   </div>
 
   <div class="slider-row">
     <span>Свечение</span>
-    <input type="range" id="glow" min="0" max="14" value="0">
-    <span id="glowVal">0px</span>
+    <input type="range" id="glow" min="0" max="14" value="2">
+    <span id="glowVal">2px</span>
   </div>
 
   <div class="toggles">
@@ -508,10 +545,16 @@
     document.body.classList.toggle('grad-btn', tBtn.checked);
   }
 
-  function setPreset(a, b, c, deg) {
+  function setPreset(a, b, c, deg, g, btn) {
     document.body.classList.remove('default-mode');
     compareBtn.classList.remove('active');
-    c1.value = a; c2.value = b; c3.value = c; angle.value = deg;
+    document.querySelectorAll('.presets .mini-btn').forEach(el => el.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    c1.value = a;
+    c2.value = b;
+    c3.value = c;
+    angle.value = deg;
+    glow.value = g;
     update();
   }
 
@@ -533,10 +576,18 @@
   });
 
   copyBtn.addEventListener('click', () => {
-    const out = `${c1.value.toUpperCase()}, ${c2.value.toUpperCase()}, ${c3.value.toUpperCase()} (${angle.value}deg)`;
+    const out = `${c1.value.toUpperCase()}, ${c2.value.toUpperCase()}, ${c3.value.toUpperCase()} (${angle.value}deg, glow ${glow.value}px)`;
     navigator.clipboard?.writeText(out);
     copyBtn.textContent = 'Скопировано: ' + out;
-    setTimeout(() => copyBtn.textContent = 'Скопировать HEX-коды градиента', 1800);
+    setTimeout(() => copyBtn.textContent = 'Скопировать HEX-коды градиента', 2000);
+  });
+
+  document.getElementById('avatarInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    document.getElementById('avatarBox').style.backgroundImage = `url(${url})`;
+    document.getElementById('avatarDot').style.display = 'none';
   });
 
   update();
